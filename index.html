@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jalia | Trusted Care. Closer to Home.</title>
+
+<style>
+:root {
+    --navy: #071a3d;
+    --navy2: #102b5c;
+    --gold: #f5b82e;
+    --gold-light: #fff1c7;
+    --white: #ffffff;
+    --cream: #faf8f2;
+    --text: #16213d;
+    --muted: #6d7485;
+    --border: #e5e8ef;
+    --success: #159447;
+    --danger: #d93636;
+    --shadow: 0 15px 45px rgba(7, 26, 61, .10);
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    height: 78px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-text {
+    font-size: 25px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+
+.logo-text span {
+    color: var(--gold);
+}
+
+.tagline {
+    font-size: 10px;
+    color: #d9deea;
+    letter-spacing: .5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 12px 19px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 610px;
+    background:
+        linear-gradient(90deg, rgba(4,17,40,.94), rgba(4,17,40,.65)),
+        url("https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 70px 6%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(245,184,46,.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.03;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 650px;
+    color: #eef1f8;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 25px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+}
+
+/* =========================
+   TRUST BAR
+========================= */
+
+.trust-bar {
+    background: var(--navy);
+    color: white;
+    padding: 22px 6%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trust-icon {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.trust-item strong {
+    display: block;
+}
+
+.trust-item small {
+    color: #bfc8da;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    padding: 85px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: auto auto 50px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* =========================
+   CHOICE CARDS
+========================= */
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.choice-card {
+    background: white;
+    padding: 45px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.choice-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.choice-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--gold-light);
+    color: var(--navy);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.choice-card h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.choice-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    background: var(--cream);
+    padding: 30px;
+    border-radius: var(--radius);
+}
+
+.feature-card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: var(--muted);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,12,30,.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    width: min(900px,100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 22px;
+    padding: 35px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 22px;
+    top: 17px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    color: var(--muted);
+}
+
+.modal-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.modal-subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group.full {
+    grid-column: 1/-1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 13px 14px;
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.checkbox {
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 9px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.checkbox input {
+    width: auto;
+}
+
+.form-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: none;
+    min-height: calc(100vh - 78px);
+}
+
+.dashboard.active {
+    display: flex;
+}
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 30px 18px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+.side-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 12px;
+    border-radius: 9px;
+    margin-bottom: 4px;
+    color: #dbe1ee;
+    cursor: pointer;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: rgba(245,184,46,.16);
+    color: var(--gold);
+}
+
+.dashboard-main {
+    flex: 1;
+    padding: 35px;
+    overflow-x: hidden;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    font-family: Georgia, serif;
+    color: var(--navy);
+    font-size: 32px;
+}
+
+.user-badge {
+    background: var(--gold-light);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+.stat h3 {
+    font-size: 28px;
+    margin-top: 5px;
+    color: var(--navy);
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.dashboard-card h3 {
+    color: var(--navy);
+    margin-bottom: 17px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-header {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: linear-gradient(110deg,var(--navy),var(--navy2));
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+}
+
+.profile-header h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.verified {
+    display: inline-block;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.detail {
+    background: #fafbfe;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+.detail span {
+    color: var(--muted);
+    display: block;
+    font-size: 12px;
+}
+
+.detail strong {
+    display: block;
+    margin-top: 3px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge {
+    background: var(--gold-light);
+    color: var(--navy);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================
+   CAREGIVER CARDS
+========================= */
+
+.caregiver-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.caregiver-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.caregiver-card-top {
+    background: var(--navy);
+    height: 80px;
+}
+
+.caregiver-body {
+    padding: 20px;
+    margin-top: -55px;
+}
+
+.caregiver-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+}
+
+.caregiver-body h3 {
+    margin-top: 10px;
+}
+
+.rating {
+    color: #e8a900;
+    font-weight: bold;
+}
+
+.caregiver-meta {
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.caregiver-card .btn {
+    width: 100%;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 50px 6%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer h3 {
+    margin-bottom: 14px;
+}
+
+footer p,
+footer li {
+    color: #bdc7da;
+    font-size: 14px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    margin-top: 35px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 20px;
+    color: #8995ac;
+    font-size: 12px;
+}
+
+/* =========================
+   ALERT
+========================= */
+
+.alert {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: var(--navy);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 3000;
+}
+
+.alert.show {
+    display: block;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .trust-bar,
+    .feature-grid,
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .caregiver-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .choice-grid,
+    .form-grid,
+    .feature-grid,
+    .caregiver-grid,
+    .trust-bar,
+    .stats,
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard.active {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 20px;
+    }
+
+    .side-link {
+        display: inline-flex;
+        padding: 8px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-box {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">J</div>
+
+        <div>
+            <div class="logo-text">
+                Jalia<span>+</span>
+            </div>
+
+            <div class="tagline">
+                Trusted Care. Closer to Home.
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#caregivers">Caregivers</a>
+        <a href="#training">Training</a>
+        <a href="#about">About Jalia</a>
+
+        <button class="nav-btn" onclick="openChoice()">
+            Get Started
+        </button>
+    </div>
+
+    <button class="menu-btn">☰</button>
+
+</nav>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<main id="home">
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            🇰🇪 Built for Kenyan Families
+        </div>
+
+        <h1>
+            Trusted care,
+            <span>closer to home.</span>
+        </h1>
+
+        <p>
+            Jalia connects families with trusted caregiving
+            professionals while helping caregivers build
+            meaningful and professional careers.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn btn-gold"
+                onclick="openClientForm()">
+                I'm a Client
+            </button>
+
+            <button
+                class="btn btn-outline"
+                onclick="openCaregiverForm()">
+                I'm a Caregiver
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST BAR -->
+
+<div class="trust-bar">
+
+    <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+            <strong>Verified Profiles</strong>
+            <small>Professional information</small>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">★</div>
+        <div>
+            <strong>Trusted Reviews</strong>
+            <small>Transparent ratings</small>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">☎</div>
+        <div>
+            <strong>Jalia Support</strong>
+            <small>We communicate with you</small>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <div>
+            <strong>Secure Payments</strong>
+            <small>Kenyan payment options</small>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CHOOSE
+========================= -->
+
+<section class="section" id="how">
+
+    <div class="section-heading">
+
+        <h2>How can Jalia help you?</h2>
+
+        <p>
+            Whether you need care for someone you love
+            or you're a caregiver looking for opportunities,
+            Jalia brings everything together in one place.
+        </p>
+
+    </div>
+
+    <div class="choice-grid">
+
+        <div class="choice-card">
+
+            <div class="choice-icon">♥</div>
+
+            <h3>I'm a Client</h3>
+
+            <p>
+                Tell Jalia about the person who needs care.
+                We will use your information to identify
+                suitable caregivers and communicate with you
+                directly.
+            </p>
+
+            <button
+                class="btn btn-gold"
+                onclick="openClientForm()">
+                Find Care
+            </button>
+
+        </div>
+
+
+        <div class="choice-card">
+
+            <div class="choice-icon">♟</div>
+
+            <h3>I'm a Caregiver</h3>
+
+            <p>
+                Create your professional Jalia profile,
+                add your education, qualifications,
+                experience, skills and availability.
+            </p>
+
+            <button
+                class="btn btn-gold"
+                onclick="openCaregiverForm()">
+                Create Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="section features">
+
+    <div class="section-heading">
+
+        <h2>Care should feel human.</h2>
+
+        <p>
+            Jalia is designed around the people behind
+            every care request.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="icon">🛡️</div>
+
+            <h3>Verified Caregivers</h3>
+
+            <p>
+                Profiles can include identity,
+                education, certificates, training
+                and experience.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">🎓</div>
+
+            <h3>Professional Profiles</h3>
+
+            <p>
+                Caregivers can show where they studied,
+                what they studied and the experience
+                they have gained.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">🤝</div>
+
+            <h3>Jalia Matches You</h3>
+
+            <p>
+                Clients receive caregiver recommendations
+                based on their care requirements.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">📋</div>
+
+            <h3>Care Reports</h3>
+
+            <p>
+                Families can receive updates about
+                completed care activities.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">🇰🇪</div>
+
+            <h3>Made for Kenya</h3>
+
+            <p>
+                Kenyan counties, KSh pricing and
+                local payment solutions.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">❤️</div>
+
+            <h3>Human Support</h3>
+
+            <p>
+                Clients communicate with Jalia directly.
+                Caregivers do not receive direct client
+                contact information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED CAREGIVERS
+========================= -->
+
+<section class="section" id="caregivers">
+
+    <div class="section-heading">
+
+        <h2>Meet our caregivers</h2>
+
+        <p>
+            Professional profiles help families understand
+            who they are trusting with their loved ones.
+        </p>
+
+    </div>
+
+    <div class="caregiver-grid">
+
+        <div class="caregiver-card">
+
+            <div class="caregiver-card-top"></div>
+
+            <div class="caregiver-body">
+
+                <img
+                    class="caregiver-photo"
+                    src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80"
+                    alt="Caregiver">
+
+                <h3>Jane Wanjiku</h3>
+
+                <div class="rating">
+                    ★ 4.9
+                </div>
+
+                <div class="caregiver-meta">
+
+                    <p>📍 Kikuyu, Kiambu</p>
+                    <p>🎓 Healthcare Training</p>
+                    <p>💼 4 Years Experience</p>
+
+                </div>
+
+                <button
+                    class="btn btn-gold"
+                    onclick="showMessage('Jalia will contact you about this caregiver.')">
+                    Request Through Jalia
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="caregiver-card">
+
+            <div class="caregiver-card-top"></div>
+
+            <div class="caregiver-body">
+
+                <img
+                    class="caregiver-photo"
+                    src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=400&q=80"
+                    alt="Caregiver">
+
+                <h3>Mary Akinyi</h3>
+
+                <div class="rating">
+                    ★ 4.8
+                </div>
+
+                <div class="caregiver-meta">
+
+                    <p>📍 Nairobi</p>
+                    <p>🎓 Caregiving Certificate</p>
+                    <p>💼 5 Years Experience</p>
+
+                </div>
+
+                <button
+                    class="btn btn-gold"
+                    onclick="showMessage('Jalia will contact you about this caregiver.')">
+                    Request Through Jalia
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="caregiver-card">
+
+            <div class="caregiver-card-top"></div>
+
+            <div class="caregiver-body">
+
+                <img
+                    class="caregiver-photo"
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
+                    alt="Caregiver">
+
+                <h3>Grace Njeri</h3>
+
+                <div class="rating">
+                    ★ 5.0
+                </div>
+
+                <div class="caregiver-meta">
+
+                    <p>📍 Nakuru</p>
+                    <p>🎓 First Aid Certified</p>
+                    <p>💼 6 Years Experience</p>
+
+                </div>
+
+                <button
+                    class="btn btn-gold"
+                    onclick="showMessage('Jalia will contact you about this caregiver.')">
+                    Request Through Jalia
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="section features" id="about">
+
+    <div class="section-heading">
+
+        <h2>Why Jalia?</h2>
+
+        <p>
+            We believe finding care should not depend
+            entirely on who you know.
+        </p>
+
+    </div>
+
+    <div style="
+        max-width:850px;
+        margin:auto;
+        text-align:center;
+        font-size:18px;
+        color:#555;
+    ">
+
+        <p>
+            Every care request represents a real person,
+            a real family and often a very important moment
+            in someone's life.
+        </p>
+
+        <br>
+
+        <p>
+            Jalia brings structure, transparency and
+            technology into that relationship while
+            keeping the human side of caregiving at the centre.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TRAINING
+========================= -->
+
+<section class="section" id="training">
+
+    <div class="section-heading">
+
+        <h2>Jalia Training Centre</h2>
+
+        <p>
+            Helping caregivers continue learning and
+            developing professionally.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="icon">🩺</div>
+            <h3>First Aid</h3>
+            <p>Build confidence in emergency response.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">👵</div>
+            <h3>Elderly Care</h3>
+            <p>Understand the needs of older clients.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">👶</div>
+            <h3>Childcare</h3>
+            <p>Develop safe and responsible childcare skills.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     CLIENT MODAL
+========================= -->
+
+<div class="modal" id="clientModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('clientModal')">
+            ×
+        </button>
+
+        <h2 class="modal-title">
+            Tell us about the person who needs care
+        </h2>
+
+        <p class="modal-subtitle">
+            Your information helps Jalia understand the
+            type of caregiver you need.
+        </p>
+
+        <form id="clientForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Your Full Name *</label>
+                    <input required name="clientName">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input required name="phone" placeholder="+254">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input required type="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Relationship to Client *</label>
+                    <select required name="relationship">
+                        <option value="">Select</option>
+                        <option>Parent</option>
+                        <option>Child</option>
+                        <option>Sibling</option>
+                        <option>Spouse</option>
+                        <option>Relative</option>
+                        <option>Self</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Patient/Client Name *</label>
+                    <input required name="patientName">
+                </div>
+
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input required type="number" name="age">
+                </div>
+
+                <div class="form-group">
+                    <label>County *</label>
+                    <select required name="county">
+                        <option value="">Select County</option>
+                        <option>Nairobi</option>
+                        <option>Kiambu</option>
+                        <option>Meru</option>
+                        <option>Nakuru</option>
+                        <option>Mombasa</option>
+                        <option>Kisumu</option>
+                        <option>Machakos</option>
+                        <option>Nyeri</option>
+                        <option>Embu</option>
+                        <option>Laikipia</option>
+                        <option>Murang'a</option>
+                        <option>Kajiado</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Town / Area</label>
+                    <input name="area">
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Type of Care Required *</label>
+
+                    <div class="checkbox-grid">
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Elderly Care">
+                            Elderly Care
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Childcare">
+                            Childcare
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Disability Support">
+                            Disability Support
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Companionship">
+                            Companionship
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Mobility Assistance">
+                            Mobility Assistance
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Personal Care">
+                            Personal Care
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Post Hospital Care">
+                            Post-Hospital Care
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="care" value="Live In">
+                            Live-in Care
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Existing Diagnosis / Conditions
+                    </label>
+
+                    <div class="checkbox-grid">
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Diabetes">
+                            Diabetes
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Hypertension">
+                            Hypertension
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Stroke">
+                            Stroke
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Dementia">
+                            Dementia
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Arthritis">
+                            Arthritis
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Cancer">
+                            Cancer
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Mobility">
+                            Mobility Difficulties
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="condition" value="Other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Additional Care Information
+                    </label>
+
+                    <textarea
+                        name="details"
+                        placeholder="Tell Jalia anything important about the person's daily care needs...">
+                    </textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Preferred Schedule</label>
+
+                    <select name="schedule">
+
+                        <option>Day Care</option>
+                        <option>Night Care</option>
+                        <option>Full Time</option>
+                        <option>Part Time</option>
+                        <option>Live-in</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Preferred Start Date</label>
+
+                    <input type="date" name="startDate">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="btn"
+                    onclick="closeModal('clientModal')">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-gold">
+                    Submit Care Request
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CAREGIVER MODAL
+========================= -->
+
+<div class="modal" id="caregiverModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('caregiverModal')">
+            ×
+        </button>
+
+        <h2 class="modal-title">
+            Create your Jalia profile
+        </h2>
+
+        <p class="modal-subtitle">
+            Build your professional caregiving profile.
+        </p>
+
+        <form id="caregiverForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input required name="name">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input required name="phone" placeholder="+254">
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input required type="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label>County *</label>
+
+                    <select required name="county">
+
+                        <option value="">Select County</option>
+                        <option>Nairobi</option>
+                        <option>Kiambu</option>
+                        <option>Meru</option>
+                        <option>Nakuru</option>
+                        <option>Mombasa</option>
+                        <option>Kisumu</option>
+                        <option>Machakos</option>
+                        <option>Nyeri</option>
+                        <option>Embu</option>
+                        <option>Laikipia</option>
+                        <option>Murang'a</option>
+                        <option>Kajiado</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label>Town / Location</label>
+                    <input name="location">
+                </div>
+
+                <div class="form-group">
+                    <label>Years of Experience</label>
+                    <input type="number" name="experience">
+                </div>
+
+
+                <!-- EDUCATION -->
+
+                <div class="form-group full">
+
+                    <label>
+                        School / College / University
+                    </label>
+
+                    <input
+                        name="institution"
+                        placeholder="e.g. Kenya Medical Training College">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Course / Programme</label>
+
+                    <input
+                        name="course"
+                        placeholder="e.g. Caregiving">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Qualification</label>
+
+                    <input
+                        name="qualification"
+                        placeholder="e.g. Certificate">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Year Completed</label>
+
+                    <input
+                        type="number"
+                        name="year"
+                        placeholder="2026">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Languages</label>
+
+                    <input
+                        name="languages"
+                        placeholder="English, Kiswahili, Kikuyu">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Professional Overview</label>
+
+                    <textarea
+                        name="bio"
+                        placeholder="Tell clients about your caregiving experience and strengths...">
+                    </textarea>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Skills & Services</label>
+
+                    <div class="checkbox-grid">
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Elderly Care">
+                            Elderly Care
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Childcare">
+                            Childcare
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Disability Support">
+                            Disability Support
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Mobility Assistance">
+                            Mobility Assistance
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Companionship">
+                            Companionship
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="First Aid">
+                            First Aid
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Post Hospital Care">
+                            Post-Hospital Care
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="skill" value="Personal Care">
+                            Personal Care
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Availability</label>
+
+                    <select name="availability">
+
+                        <option>Full Time</option>
+                        <option>Part Time</option>
+                        <option>Day Shift</option>
+                        <option>Night Shift</option>
+                        <option>Live-in</option>
+                        <option>Weekends</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Profile Photo</label>
+
+                    <input
+                        type="file"
+                        accept="image/*"
+                        id="caregiverPhoto">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="btn"
+                    onclick="closeModal('caregiverModal')">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-gold">
+                    Create Jalia Profile
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CLIENT DASHBOARD
+========================= -->
+
+<section id="clientDashboard" class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            JALIA CLIENT
+        </div>
+
+        <div class="side-link active">
+            🏠 Dashboard
+        </div>
+
+        <div class="side-link">
+            📋 My Care Requests
+        </div>
+
+        <div class="side-link">
+            📅 Bookings
+        </div>
+
+        <div class="side-link">
+            📄 Care Reports
+        </div>
+
+        <div class="side-link">
+            💳 Payments
+        </div>
+
+        <div class="side-link">
+            👤 My Profile
+        </div>
+
+        <div class="side-link">
+            ☎ Jalia Support
+        </div>
+
+        <div class="side-link" onclick="returnHome()">
+            ↪ Logout
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+                <h2>Client Dashboard</h2>
+                <p style="color:#777">
+                    Manage your care request through Jalia.
+                </p>
+            </div>
+
+            <div class="user-badge">
+                Jalia Client
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+                <small>Care Requests</small>
+                <h3 id="requestCount">0</h3>
+            </div>
+
+            <div class="stat">
+                <small>Active Bookings</small>
+                <h3>0</h3>
+            </div>
+
+            <div class="stat">
+                <small>Care Reports</small>
+                <h3>0</h3>
+            </div>
+
+            <div class="stat">
+                <small>Jalia Support</small>
+                <h3>24/7</h3>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Your Care Journey</h3>
+
+            <div class="profile-details">
+
+                <div class="detail">
+                    <span>Step 1</span>
+                    <strong>Tell Jalia your needs</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Step 2</span>
+                    <strong>Jalia finds suitable caregivers</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Step 3</span>
+                    <strong>Jalia contacts you</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Step 4</span>
+                    <strong>Confirm and arrange care</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Need Care?</h3>
+
+            <p style="color:#777;margin-bottom:20px">
+
+                Submit a new request and tell us what
+                type of care you are looking for.
+
+            </p>
+
+            <button
+                class="btn btn-gold"
+                onclick="openClientForm()">
+                Submit New Care Request
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Contact Jalia</h3>
+
+            <p style="color:#777;margin-bottom:15px">
+
+                Caregiver contact details are not shared
+                directly with clients. Jalia coordinates
+                communication and arrangements.
+
+            </p>
+
+            <div style="
+                display:flex;
+                gap:12px;
+                flex-wrap:wrap;
+            ">
+
+                <a
+                    class="btn btn-gold"
+                    href="mailto:hello@jalia.co.ke">
+                    Email Jalia
+                </a>
+
+                <a
+                    class="btn"
+                    style="
+                    background:#edf1f8;
+                    color:var(--navy);
+                    "
+                    href="tel:+254700000000">
+                    Call Jalia
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =========================
+     CAREGIVER DASHBOARD
+========================= -->
+
+<section id="caregiverDashboard" class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            JALIA CAREGIVER
+        </div>
+
+        <div class="side-link active">
+            🏠 Dashboard
+        </div>
+
+        <div class="side-link">
+            👤 My Profile
+        </div>
+
+        <div class="side-link">
+            🎓 Education & Certificates
+        </div>
+
+        <div class="side-link">
+            📅 Availability
+        </div>
+
+        <div class="side-link">
+            💼 My Opportunities
+        </div>
+
+        <div class="side-link">
+            💰 Earnings
+        </div>
+
+        <div class="side-link">
+            ⭐ Reviews
+        </div>
+
+        <div class="side-link">
+            🎓 Jalia Training
+        </div>
+
+        <div class="side-link">
+            ☎ Jalia Support
+        </div>
+
+        <div class="side-link" onclick="returnHome()">
+            ↪ Logout
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+                <h2>Caregiver Dashboard</h2>
+                <p style="color:#777">
+                    Build your career with Jalia.
+                </p>
+            </div>
+
+            <div class="user-badge">
+                Caregiver
+            </div>
+
+        </div>
+
+
+        <div class="profile-header">
+
+            <img
+                class="profile-photo"
+                id="dashboardPhoto"
+                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80"
+                alt="Caregiver">
+
+            <div>
+
+                <h2 id="dashboardName">
+                    Jane Wanjiku
+                </h2>
+
+                <p id="dashboardLocation">
+                    Kiambu, Kenya
+                </p>
+
+                <span class="verified">
+                    ✓ Profile Submitted
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>My Professional Profile</h3>
+
+            <div class="profile-details">
+
+                <div class="detail">
+                    <span>Full Name</span>
+                    <strong id="profileName">
+                        Jane Wanjiku
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Location</span>
+                    <strong id="profileLocation">
+                        Kikuyu, Kiambu
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Education</span>
+                    <strong id="profileEducation">
+                        Add your institution
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Qualification</span>
+                    <strong id="profileQualification">
+                        Add qualification
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Experience</span>
+                    <strong id="profileExperience">
+                        0 Years
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Languages</span>
+                    <strong id="profileLanguages">
+                        Add languages
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>My Skills & Services</h3>
+
+            <div
+                class="badges"
+                id="profileSkills">
+
+                <span class="badge">
+                    Complete your profile
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>How Jalia connects you to opportunities</h3>
+
+            <div class="profile-details">
+
+                <div class="detail">
+                    <span>1</span>
+                    <strong>Complete your profile</strong>
+                </div>
+
+                <div class="detail">
+                    <span>2</span>
+                    <strong>Jalia verifies your details</strong>
+                </div>
+
+                <div class="detail">
+                    <span>3</span>
+                    <strong>Jalia identifies suitable opportunities</strong>
+                </div>
+
+                <div class="detail">
+                    <span>4</span>
+                    <strong>Jalia contacts you about opportunities</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Jalia Support</h3>
+
+            <p style="color:#777;margin-bottom:15px">
+
+                Communication regarding clients,
+                opportunities and arrangements is handled
+                through Jalia.
+
+            </p>
+
+            <a
+                class="btn btn-gold"
+                href="mailto:careers@jalia.co.ke">
+                Contact Jalia
+            </a>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+
+                <div class="logo-icon">J</div>
+
+                <div>
+                    <div class="logo-text">
+                        Jalia<span>+</span>
+                    </div>
+
+                    <div class="tagline">
+                        Trusted Care. Closer to Home.
+                    </div>
+                </div>
+
+            </div>
+
+            <br>
+
+            <p>
+                A Kenyan digital caregiving platform
+                connecting people who need care with
+                professional caregivers.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>For Clients</h3>
+
+            <ul>
+                <li>Find Care</li>
+                <li>Care Requests</li>
+                <li>Care Reports</li>
+                <li>Payments</li>
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>For Caregivers</h3>
+
+            <ul>
+                <li>Create Profile</li>
+                <li>Education</li>
+                <li>Training</li>
+                <li>Opportunities</li>
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>Jalia</h3>
+
+            <ul>
+                <li>About Us</li>
+                <li>Support</li>
+                <li>Privacy</li>
+                <li>Terms</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 Jalia. All rights reserved.
+        Built for Kenya.
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     ALERT
+========================= -->
+
+<div
+    class="alert"
+    id="alert">
+</div>
+
+
+<script>
+
+/* ==========================================
+   BASIC UTILITIES
+========================================== */
+
+function openModal(id) {
+    document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("active");
+}
+
+function openChoice() {
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openClientForm() {
+    openModal("clientModal");
+}
+
+function openCaregiverForm() {
+    openModal("caregiverModal");
+}
+
+function showMessage(message) {
+
+    const alertBox =
+        document.getElementById("alert");
+
+    alertBox.textContent = message;
+
+    alertBox.classList.add("show");
+
+    setTimeout(() => {
+        alertBox.classList.remove("show");
+    }, 3500);
+}
+
+
+/* ==========================================
+   CLIENT FORM
+========================================== */
+
+document
+.getElementById("clientForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const formData =
+        new FormData(this);
+
+    const request = {
+
+        clientName:
+            formData.get("clientName"),
+
+        phone:
+            formData.get("phone"),
+
+        email:
+            formData.get("email"),
+
+        patientName:
+            formData.get("patientName"),
+
+        age:
+            formData.get("age"),
+
+        county:
+            formData.get("county"),
+
+        area:
+            formData.get("area"),
+
+        relationship:
+            formData.get("relationship"),
+
+        schedule:
+            formData.get("schedule"),
+
+        startDate:
+            formData.get("startDate"),
+
+        details:
+            formData.get("details"),
+
+        care:
+            [...document.querySelectorAll(
+                '#clientForm input[name="care"]:checked'
+            )].map(x => x.value),
+
+        conditions:
+            [...document.querySelectorAll(
+                '#clientForm input[name="condition"]:checked'
+            )].map(x => x.value),
+
+        submitted:
+            new Date().toISOString()
+
+    };
+
+
+    localStorage.setItem(
+        "jaliaClientRequest",
+        JSON.stringify(request)
+    );
+
+
+    let count =
+        Number(
+            localStorage.getItem("jaliaRequestCount") || 0
+        );
+
+    count++;
+
+    localStorage.setItem(
+        "jaliaRequestCount",
+        count
+    );
+
+
+    closeModal("clientModal");
+
+    showMessage(
+        "Your care request has been sent to Jalia. Our team will contact you by phone or email."
+    );
+
+    this.reset();
+
+    showClientDashboard();
+
+});
+
+
+/* ==========================================
+   CAREGIVER FORM
+========================================== */
+
+document
+.getElementById("caregiverForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const formData =
+        new FormData(this);
+
+    const caregiver = {
+
+        name:
+            formData.get("name"),
+
+        phone:
+            formData.get("phone"),
+
+        email:
+            formData.get("email"),
+
+        county:
+            formData.get("county"),
+
+        location:
+            formData.get("location"),
+
+        experience:
+            formData.get("experience"),
+
+        institution:
+            formData.get("institution"),
+
+        course:
+            formData.get("course"),
+
+        qualification:
+            formData.get("qualification"),
+
+        year:
+            formData.get("year"),
+
+        languages:
+            formData.get("languages"),
+
+        bio:
+            formData.get("bio"),
+
+        availability:
+            formData.get("availability"),
+
+        skills:
+            [...document.querySelectorAll(
+                '#caregiverForm input[name="skill"]:checked'
+            )].map(x => x.value),
+
+        created:
+            new Date().toISOString()
+
+    };
+
+
+    localStorage.setItem(
+        "jaliaCaregiver",
+        JSON.stringify(caregiver)
+    );
+
+
+    closeModal("caregiverModal");
+
+    showMessage(
+        "Your Jalia caregiver profile has been created."
+    );
+
+    this.reset();
+
+    loadCaregiverProfile();
+
+    showCaregiverDashboard();
+
+});
+
+
+/* ==========================================
+   CLIENT DASHBOARD
+========================================== */
+
+function showClientDashboard() {
+
+    document
+    .getElementById("home")
+    .style.display = "none";
+
+    document
+    .getElementById("clientDashboard")
+    .classList.add("active");
+
+    document
+    .getElementById("caregiverDashboard")
+    .classList.remove("active");
+
+    document
+    .getElementById("clientDashboard")
+    .scrollIntoView();
+
+    updateRequestCount();
+
+}
+
+
+function updateRequestCount() {
+
+    const count =
+        localStorage.getItem(
+            "jaliaRequestCount"
+        ) || 0;
+
+    document
+    .getElementById("requestCount")
+    .textContent = count;
+
+}
+
+
+/* ==========================================
+   CAREGIVER DASHBOARD
+========================================== */
+
+function showCaregiverDashboard() {
+
+    document
+    .getElementById("home")
+    .style.display = "none";
+
+    document
+    .getElementById("caregiverDashboard")
+    .classList.add("active");
+
+    document
+    .getElementById("clientDashboard")
+    .classList.remove("active");
+
+    document
+    .getElementById("caregiverDashboard")
+    .scrollIntoView();
+
+}
+
+
+function loadCaregiverProfile() {
+
+    const saved =
+        localStorage.getItem(
+            "jaliaCaregiver"
+        );
+
+    if (!saved) return;
+
+    const data =
+        JSON.parse(saved);
+
+
+    document
+    .getElementById("dashboardName")
+    .textContent =
+        data.name || "Jalia Caregiver";
+
+
+    document
+    .getElementById("profileName")
+    .textContent =
+        data.name || "Not provided";
+
+
+    document
+    .getElementById("dashboardLocation")
+    .textContent =
+        `${data.location || ""}, ${data.county || "Kenya"}`;
+
+
+    document
+    .getElementById("profileLocation")
+    .textContent =
+        `${data.location || "Not provided"}, ${data.county || ""}`;
+
+
+    document
+    .getElementById("profileEducation")
+    .textContent =
+        data.institution ||
+        "Not provided";
+
+
+    document
+    .getElementById("profileQualification")
+    .textContent =
+        data.qualification ||
+        "Not provided";
+
+
+    document
+    .getElementById("profileExperience")
+    .textContent =
+        `${data.experience || 0} Years`;
+
+
+    document
+    .getElementById("profileLanguages")
+    .textContent =
+        data.languages ||
+        "Not provided";
+
+
+    const skills =
+        document.getElementById(
+            "profileSkills"
+        );
+
+    skills.innerHTML = "";
+
+
+    if (data.skills && data.skills.length) {
+
+        data.skills.forEach(skill => {
+
+            const badge =
+                document.createElement("span");
+
+            badge.className = "badge";
+
+            badge.textContent = skill;
+
+            skills.appendChild(badge);
+
+        });
+
+    } else {
+
+        skills.innerHTML =
+            `<span class="badge">
+                Complete your profile
+             </span>`;
+
+    }
+
+}
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+function returnHome() {
+
+    document
+    .getElementById("clientDashboard")
+    .classList.remove("active");
+
+    document
+    .getElementById("caregiverDashboard")
+    .classList.remove("active");
+
+    document
+    .getElementById("home")
+    .style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* ==========================================
+   INITIALIZE
+========================================== */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        updateRequestCount();
+
+        loadCaregiverProfile();
+
+    }
+);
+
+
+/* ==========================================
+   CLOSE MODALS WHEN CLICKING OUTSIDE
+========================================== */
+
+window.addEventListener(
+    "click",
+    function(e) {
+
+        if (
+            e.target.classList.contains("modal")
+        ) {
+
+            e.target.classList.remove("active");
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
